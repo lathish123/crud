@@ -10,6 +10,6 @@ def read_products():
 @router.get("/products/{product_id}")
 def read_product(product_id: int):
     product = get_product_by_id(product_id)
-    if not product:
+    if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
     return product
