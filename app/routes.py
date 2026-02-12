@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import JSONResponse
 from app.services import get_all_products, get_product_by_id
 
 router = APIRouter()
@@ -11,5 +12,5 @@ def read_products():
 def read_product(product_id: int):
     product = get_product_by_id(product_id)
     if product is None:
-        raise HTTPException(status_code=404, detail="Product not found")
+        return JSONResponse(status_code=404, content={"error": "Product not found"})
     return product
